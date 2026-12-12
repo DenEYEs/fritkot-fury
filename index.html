@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Fritkot Fury</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#120c08">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="claude:search" content="Fritkot Fury est une démo de jeu de plateforme rétro en pixel art 16 bits qui se déroule à Durbuy, en Belgique. On choisit un héros wallon, flamand ou germanophone, on saute et on lance des choux de Bruxelles, spéculoos et pralines sur des pigeons, mouettes, sangliers et contractuels, puis on affronte un sanglier géant au pied du château. Jouable au clavier ou avec des boutons tactiles, en français, néerlandais ou allemand.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -114,5 +118,6 @@ h1{margin:0;font-size:clamp(24px,min(7vw,11vh),64px);line-height:1.1;color:#ffd2
 <script src="fin.js"></script>
 <script src="train.js"></script>
 <script src="ecrans.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
 </body>
 </html>
