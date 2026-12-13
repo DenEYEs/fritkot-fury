@@ -1,11 +1,11 @@
 /* Service worker de Fritkot Fury : met le jeu en cache pour jouer hors ligne.
    Après une mise à jour du jeu, change VERSION pour forcer le rafraîchissement. */
-const VERSION = 'fritkot-v1';
+const VERSION = 'fritkot-v2';
 const FILES = [
   './', 'index.html', 'manifest.json',
   'textes.js', 'sprites.js', 'audio.js', 'durbuy.js', 'tournai.js', 'ostende.js',
   'gand.js', 'liege.js', 'anvers.js', 'charleroi.js', 'bruxelles.js', 'moteur.js',
-  'sauvegarde.js', 'fin.js', 'train.js', 'ecrans.js',
+  'sauvegarde.js', 'fin.js', 'train.js', 'ecrans.js', 'manette.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 ];
 
