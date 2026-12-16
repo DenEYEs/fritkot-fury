@@ -142,7 +142,7 @@ function applyLang(){document.documentElement.lang=lang;$('#sub').textContent=t(
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('ff-lang',lang)}catch(e){}applyLang()});
 applyLang();setMute(muted);resize();loop();
 window.__ff={get m(){return MP},showMap,get s(){return{tl,items,state,P,ammo,zone,boss,camX,camY,ents,movers,lvl,holes,arena,bossOn,shots,eshots}},newGame,K,tp:(x,y=20)=>{P.x=x;P.y=y;P.vy=0},setT:v=>{tl=v},get C0(){return C0},victory};
-$('#game').addEventListener('pointerdown',()=>{if(state==='map'){audioInit();mapSkip()}});
+$('#game').addEventListener('pointerdown',()=>{if(state==='map'){audioInit();mapSkip()}else if(state==='zone')zoneGo()});
 if(location.hash==='#trajets'){hero=0;const go=i=>showMap({kind:'trip',leg:i,onEnd:()=>i<6?go(i+1):toMenu()});go(0)}
 if(location.hash==='#boss'){newGame(4);P.x=AX-30;P.y=GY-40}
 if(location.hash==='#tournai')newGame(0,1);

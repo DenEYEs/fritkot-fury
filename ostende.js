@@ -60,9 +60,9 @@ function buildO(set,G,S,Pl,E,ST,I,SG,FL,PD){
  I('a3',322.5,7*T-16);I('a2',342.5,6*T-16);I('waf',354.5,7*T-20);I('a1',314,11*T-16);
  E('crab',306,10,{x0:303*T,x1:311*T});E('crab',326,10,{x0:319*T,x1:329*T});E('crab',346,10,{x0:338*T,x1:351*T});E('crab',366,10,{x0:358*T,x1:372*T});
  E('gull',320,3,{fly:1});E('gull',344,2,{fly:1});E('ctrl',361,10,{x0:358*T,x1:371*T,g:0});
- ST(3,303,307,6,6,'mussel');ST(0,362,366,6,8,'crate');SG(302,'o7');SG(319,'o8');SG(339,'o9');FL(301);
+ ST(3,303,307,6,6,'mussel');SG(302,'o7');SG(319,'o8');SG(339,'o9');FL(301);
  // 6 · arène marée basse
- G(375,LW,14);FL(372,10,1);ST(0,377,380,6,4,'crate');ST(3,380,383,6,5,'mussel');
+ G(375,LW,14);FL(372,10,1);ST(3,379,382,4,7,'mussel');
 }
 /* ---------- Boss 3 : le tas de moules ---------- */
 function tideX(b){const aL=AX+4,aR=AX+VW-4,W=aR-aL,v=.5-.5*Math.cos(b.tideT*Math.PI*2/13);return aR-W*.2-W*.36*v}

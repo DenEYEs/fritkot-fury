@@ -249,3 +249,7 @@ const PAL=[
  {sk:'#f0bf94',hr:'#4a3120',tp:'#3a6fb0',t2:'#2a5288',pt:'#8a7a55',sh:'#6b4423'},
  {sk:'#a8714c',hr:'#1e1410',tp:'#b03a48',t2:'#8a2a36',pt:'#5a6b48',sh:'#6b4423'}];
 
+/* retours du test du 16/12 : titre de partie en pause, eurocrates lanceurs, panneaux de travaux */
+Object.assign(STR.fr,{zoneGo:"Appuie sur une touche pour continuer",zoneGoPad:"Appuie sur A pour continuer",euroS:["Directive européenne !","Projet de loi !","Article 12, alinéa 3 !","En trois exemplaires !"]});
+Object.assign(STR.nl,{zoneGo:"Druk op een toets om verder te gaan",zoneGoPad:"Druk op A om verder te gaan",euroS:["Europese richtlijn!","Wetsontwerp!","Artikel 12, lid 3!","In drievoud!"]});
+Object.assign(STR.de,{zoneGo:"Drück eine Taste, um weiterzumachen",zoneGoPad:"Drück A, um weiterzumachen",euroS:["EU-Richtlinie!","Gesetzentwurf!","Artikel 12, Absatz 3!","In dreifacher Ausfertigung!"]});

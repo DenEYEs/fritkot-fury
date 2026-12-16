@@ -13,7 +13,7 @@ function ctlSp(f,m){const s=2;return mk(20*s,30*s,p0=>{const p=(x,y,w,h,c)=>p0(x
 SP.ctl=[1,2].map(m=>[0,1,2].map(f=>pol(ctlSp(f,m))));
 let BON=null;
 function startBonus(leg,onEnd){const dest=leg+1;BON={leg,dest,onEnd};LVS[8]={limit:150,df:LVS[dest].df,song:SONG_T,bsong:SONG_K};$('#game').classList.remove('map');newGame(hero,8)}
-function bonusEnd(win){const B=BON;BON=null;ov.className='';startLevel(B.dest);if(win){P.hp=MXH();ammo=MAXA.slice();if(NA()<4)ammo[3]=0;updAmmoIc();sfx.heal();setTimeout(()=>{banner={a:t('bonA'),b:t('bonB'),t:3}},3400)}else setTimeout(()=>{banner={a:t('bonL'),b:'',t:2.4}},3400)}
+function bonusEnd(win){const B=BON;BON=null;ov.className='';startLevel(B.dest);if(win){P.hp=MXH();ammo=MAXA.slice();if(NA()<4)ammo[3]=0;updAmmoIc()}}
 function buildTr(set,G,S,Pl,E,ST,I,SG,FL,PD){const r=HEROES[hero].r,L=t('paxS');let n=0;const px=(x,o={})=>E('pax',x,10,Object.assign({gt:n++%2===0?L[(n>>1)%L.length]:''},o));
  G(0,LW,27);S(0,3,LW,1,30);TRS={v:1,d:0,stop:0,done:0};
  for(let w=0;w<3;w++){const a=w*42,sx=(a+4)*T;deco.push({k:'seats',x:sx,w:30*T,seed:w*17+3});deco.push({k:'vest',x:(a+35)*T,w:6*T});deco.push({k:'tdoor',x:(a+40)*T});
@@ -42,7 +42,7 @@ function drawVest(d){const x=d.x;R_(x,GY-96,d.w,96,'#c8ccd4');R_(x,GY-96,d.w,4,'
  const px=x+14;R_(px+3,GY-20,2,18,'#2a2a3a');R_(px+6,GY-20,2,18,'#2a2a3a');R_(px+2,GY-34,7,14,'#5a8a6a');R_(px+3,GY-42,6,7,'#e8c0a0');R_(px+3,GY-42,6,2,'#3a2a1a');R_(px+7,GY-30,3,2,'#e8c0a0');
  R_(px+10,GY-36,2,34,'#3a3a44');R_(px+7,GY-36,8,2,'#3a3a44');R_(px+4,GY-4,22,3,'#3a3a44');disc(px+5,GY-2,3,'#111');disc(px+24,GY-2,3,'#111');R_(px+12,GY-26,2,2,'#3ad0f0')}
 let TRS={v:1,d:0,stop:0,done:0};
-function updTr(dt){if(!TRS.done&&P.x>52*T&&!banner){TRS.done=1;TRS.stop=7;banner={a:t('annA'),b:t('annB'),t:5.5};[784,659,523].forEach((q,i)=>tone(q,.4,'sine',.09,0,i*.4))}
+function updTr(dt){if(!TRS.done&&P.x>52*T&&!banner){TRS.done=1;TRS.stop=7;banner={a:t('annA'),b:t('annB'),t:5.5,sm:1};[784,659,523].forEach((q,i)=>tone(q,.4,'sine',.09,0,i*.4))}
  if(TRS.stop>0){TRS.stop-=dt;TRS.v=Math.max(0,TRS.v-dt*.7)}else TRS.v=Math.min(1,TRS.v+dt*.35);TRS.d+=320*TRS.v*dt}
 function bgTr(z,cx,cy){const o=cy,cS=64-o,fS=160-o,sp=TRS.d,gx=sp+cx;
  const g=X.createLinearGradient(0,0,0,fS);g.addColorStop(0,'#5aa8e8');g.addColorStop(1,'#cfeaff');X.fillStyle=g;X.fillRect(0,0,VW,fS);
@@ -75,16 +75,20 @@ function updCtl(dt){const b=boss;if(!b)return;const bm0=R().bm,bm=bm0*(b.ph===2?
  b.giftT-=dt;if(ammo[0]+ammo[1]+ammo[2]<4)b.giftT=Math.min(b.giftT,1.5);if(b.giftT<=0&&state==='play'){b.giftT=rnd(4,5.5);if(items.filter(i=>i.ar&&!i.taken).length<3){const x=rnd(aL+40,aR-60);items.push({k:Math.random()<.6?'a1':'a2',x,y:GY-16,taken:0,mt:0,ar:1});puff(x+6,GY-6,['#ffd23f','#fff'],10,60)}}
  const ins=()=>{if(b.insT<=0&&b.sayT<=0&&Math.random()<.6){const L=tk('insults');say(b,L[Math.floor(Math.random()*L.length)],1.4);b.insT=rnd(4.5,6.5)}};
  switch(b.st){
- case 'idle':face();b.t-=dt;if(b.t<=0&&state==='play'){const r=Math.random();if(r<.5){b.st='throw';b.shots=b.ph===2?3:2;b.t=.3}else if(r<.75){b.st='rush';b.t=1;face();say(b,t('ctlT'),1.2);tone(1400,.08,'square',.05)}else{b.st='walk';b.t=1.2;face()}}break;
- case 'throw':face();b.t-=dt;if(b.t<=0){if(b.shots>0){b.thr=.3;eshots.push({k:2,x:b.dir>0?b.x+b.w:b.x-8,y:P.cr?GY-14:b.y+12+(b.shots%2)*14,w:8,h:6,g:0,vx:b.dir*150*bm,vy:0});b.shots--;b.t=.5/bm;tone(1600,.05,'square',.03);ins()}else idle(1)}break;
+ case 'idle':face();b.t-=dt;if(b.t<=0&&state==='play'){const r=Math.random();if(r<.62){b.st='throw';b.shots=b.ph===2?4:3;b.t=.3}else if(r<.82){b.st='rush';b.t=1;face();say(b,t('ctlT'),1.2);tone(1400,.08,'square',.05)}else{b.st='walk';b.t=1.2;face()}}break;
+ case 'throw':face();b.t-=dt;if(b.t<=0){if(b.shots>0){b.thr=.3;eshots.push({k:2,x:b.dir>0?b.x+b.w:b.x-8,y:P.cr?GY-14:b.y+12+(b.shots%2)*14,w:8,h:6,g:0,vx:b.dir*150*bm,vy:0});b.shots--;b.t=.42/bm;tone(1600,.05,'square',.03);ins()}else idle(1)}break;
  case 'rush':b.t-=dt;b.vx=b.dir*165*bm;b.x+=b.vx*dt;if(b.t<=0||b.x<=aL||b.x+b.w>=aR)idle(.8);break;
  case 'walk':b.t-=dt;b.vx=b.dir*55*bm;b.x+=b.vx*dt;if(b.t<=0||b.x<=aL||b.x+b.w>=aR||Math.abs(P.x+P.w/2-b.x-b.w/2)<24)idle(.6);break;
  case 'dodge':if(grav())idle(.5);break;
  case 'rage':b.t-=dt;if(b.t<=0)idle(.8);break}
- b.dcd-=dt;if((b.st==='idle'||b.st==='walk'||b.st==='throw')&&b.dcd<=0&&b.y>=GY-b.h&&shots.some(s=>Math.sign((b.x+b.w/2)-s.x)===Math.sign(s.vx)&&Math.abs((b.x+b.w/2)-s.x)<95&&s.y>b.y)){b.dcd=.7;if(Math.random()<.35+.3*(bm0-.68)/.72){b.vx=0;b.st='dodge';b.vy=-280;b.y-=1;sfx.jump()}}
+ b.blk=Math.max(0,(b.blk||0)-dt);b.dcd-=dt;if((b.st==='idle'||b.st==='walk'||b.st==='throw')&&b.dcd<=0&&b.y>=GY-b.h&&shots.some(s=>Math.sign((b.x+b.w/2)-s.x)===Math.sign(s.vx)&&Math.abs((b.x+b.w/2)-s.x)<95&&s.y>b.y)){b.dcd=.7;if(Math.random()<.35+.3*(bm0-.68)/.72){b.vx=0;b.st='dodge';b.vy=-280;b.y-=1;sfx.jump()}}
  if(b.st!=='dodge')grav();b.x=Math.max(aL,Math.min(aR-b.w,b.x));
  if(state==='play'&&ov2(P,{x:b.x+4,y:b.y+8,w:b.w-8,h:b.h-8})&&P.inv<=0&&P.burn<=0)hurtB(b.x+b.w/2)}
-function drawCtl(b,cx){if(b.x<cx+VW+80&&!(b.fl>0&&((time*30)|0)%2)){const fr=b.thr>0?2:Math.abs(b.vx)>1?((b.an|0)%2):0;spr(SP.ctl[b.ph-1][fr],b.x-7,b.y-11,b.dir<0)}if(b.sayT>0)bubble(b.say,b.x+b.w/2,b.y-14)}
+/* le contrôleur pare une partie des tirs avec sa machine à valider : 25 % Wallon, 35 % Flamand, 50 % Germanophone */
+function ctlBlock(s){const b=boss;if(!b||b.st==='dodge'||Math.random()>=[.25,.35,.5][HEROES[hero].r])return 0;s.dead=1;b.blk=.35;b.dir=s.vx>0?-1:1;
+ const mx=b.dir>0?b.x+b.w:b.x-6;puff(mx+3,s.y+3,['#3ad06a','#fff','#8a8a92'],6,70);tone(2093,.07,'square',.05);tone(2637,.06,'square',.04,0,.08);floats.push({x:mx-6,y:b.y-2,s:'BIP',c:'#3ad06a',l:.7,ic:null});return 1}
+function drawCtl(b,cx){if(b.x<cx+VW+80&&!(b.fl>0&&((time*30)|0)%2)){const fr=b.thr>0?2:Math.abs(b.vx)>1?((b.an|0)%2):0;spr(SP.ctl[b.ph-1][b.blk>0?1:fr],b.x-7,b.y-11,b.dir<0)}
+ if(b.blk>0){const mx=b.dir>0?b.x+b.w-2:b.x-6,my=b.y+12;RO(mx,my,8,12,'#8a8a92','#2a2a30');R_(mx+2,my+2,4,3,'#c8e8d0');disc(mx+4,my+8,1,((time*20)|0)%2?'#3ad06a':'#1a6a3a')}if(b.sayT>0)bubble(b.say,b.x+b.w/2,b.y-14)}
 Object.assign(STR.fr,{trainHint:"Appuie : niveau bonus !",lvl9:"Bonus · Le train",zones9:["Wagon 1","Wagon 2","Wagon 3","Le contrôleur"],tr1:"Bonus ! Traverse les 3 wagons. Gagne : PV et munitions au max !",tr2:"Wagon 2 : les passagers ne sont pas contents. Le train a du retard.",tr3:"Wagon 3 : le contrôleur arrive…",
  annA:"« Ding-dong ! Mesdames et messieurs… »",annB:"« …notre train aura un retard de 10 minutes. »",paxS:["Encore du retard !","C'est ma place !","Le wifi ne marche pas !","On est où, là ?"],boss9:"CONTRÔLEUR",bossIn9:"Votre titre de transport, s'il vous plaît !",rage9:"Amende majorée !",flee9:"Bon… je descends au prochain arrêt.",
  shouts9:["Aïe, ma pince !","Ouille, mon horaire !","Mon képi !"],insults9:["Resquilleur !","Pas de ticket, pas de frites !","Klet !"],ctlT:"Contrôle !",bonA:"Bonus réussi !",bonB:"PV et munitions au max !",bonL:"Raté… on arrive quand même !"});
