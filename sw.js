@@ -1,6 +1,6 @@
 /* Service worker de Fritkot Fury : met le jeu en cache pour jouer hors ligne.
    Après une mise à jour du jeu, change VERSION pour forcer le rafraîchissement. */
-const VERSION = 'fritkot-v2';
+const VERSION = 'fritkot-v3';
 const FILES = [
   './', 'index.html', 'manifest.json',
   'textes.js', 'sprites.js', 'audio.js', 'durbuy.js', 'tournai.js', 'ostende.js',

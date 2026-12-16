@@ -56,7 +56,8 @@ function gpTick(dt){const s=gpRead();
  if(!s.n){GP.prev=s;return}
  const P0=GP.prev,press=k=>s[k]&&!P0[k];
  if(press('sel')){audioInit();setMute(!muted)}
- if(state==='map'){if(press('a')||press('b')||press('x')||press('y')||press('st')||(s.any&&!P0.any)){audioInit();mapSkip()}}
+ if(state==='zone'){gpRelease();if(press('a')||press('b')||press('x')||press('y')||press('st')||press('lb')||press('rb'))zoneGo()}
+ else if(state==='map'){if(press('a')||press('b')||press('x')||press('y')||press('st')||(s.any&&!P0.any)){audioInit();mapSkip()}}
  else if(GP_PLAY[state]){
   if(press('st')){if(state==='play'){pause();GP.prev=s;gpRelease();return}}
   const want={l:s.l,r:s.r,d:s.d,j:s.a|s.u,t:s.x|s.b,s:s.y|s.lb|s.rb};
